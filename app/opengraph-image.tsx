@@ -57,7 +57,7 @@ export default function OpenGraphImage() {
           <div>DeepUnpack</div>
           <div>CourseWorkspace</div>
           <div>LightSkip</div>
-          <div>XiangqiStudio</div>
+          <div>CEL</div>
         </div>
       </div>
     ),

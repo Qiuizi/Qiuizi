@@ -126,20 +126,20 @@ export const projects: Project[] = [
   },
   {
     id: "xiangqi",
-    name: "XiangqiStudio",
-    title: "XiangqiStudio — 中国象棋工作室",
+    name: "CEL",
+    title: "CEL · Chess Engine Lab",
     badge: "TypeScript · Tauri",
     mark: "象",
     gradient: "linear-gradient(145deg,#F43F5E,#BE123C)",
-    repo: "XiangqiStudio",
-    github: "https://github.com/Qiuizi/XiangqiStudio",
-    website: "https://qiuizi.github.io/XiangqiStudio/",
-    blurb: "基于 Pikafish 引擎的本地中国象棋分析与复盘桌面工具。这扇窗里有一盘按规则可下的棋。",
-    problem: "想复盘时把棋谱交给在线服务，对局就离开了自己的电脑。",
-    approach: "桌面端用 Pikafish 在本地做分析与复盘。这里的棋盘按中国象棋规则走子、吃子和将军，用来直接试手。",
-    stack: ["TypeScript", "Tauri", "Pikafish"],
+    repo: "CEL",
+    github: "https://github.com/Qiuizi/CEL",
+    website: "https://qiuizi.github.io/CEL/",
+    blurb: "中国象棋、国际象棋、五子棋和围棋的对弈与分析工作台。这里是中国象棋演示，完整四棋种可在线试玩。",
+    problem: "练习不同棋种时，不必在多个工具间切换。",
+    approach: "网页提供内置对弈与分析，国际象棋支持 Stockfish。桌面端可分别接入 Pikafish、Stockfish、Rapfi 与 KataGo。",
+    stack: ["Vue", "TypeScript", "Tauri", "Rust"],
     demoHint: "可对弈棋盘",
-    keywords: "xiangqistudio 象棋 棋盘 pikafish 对弈",
+    keywords: "cel chess engine lab xiangqistudio 中国象棋 国际象棋 五子棋 围棋 pikafish stockfish rapfi katago",
   },
 ];
 
@@ -163,7 +163,7 @@ export const windowChrome: Record<WinId, { appName: string; title: string; badge
   course: { appName: "CourseWorkspace", title: projectById.course.title, badge: projectById.course.badge },
   deepunpack: { appName: "DeepUnpack", title: projectById.deepunpack.title, badge: projectById.deepunpack.badge },
   lightskip: { appName: "LightSkip", title: projectById.lightskip.title, badge: projectById.lightskip.badge },
-  xiangqi: { appName: "XiangqiStudio", title: projectById.xiangqi.title, badge: projectById.xiangqi.badge },
+  xiangqi: { appName: "CEL", title: projectById.xiangqi.title, badge: projectById.xiangqi.badge },
 };
 
 export const iconStyle: Record<Exclude<WinId, "welcome">, { label: string; mark: string; gradient: string; shortcut?: string }> = {
@@ -171,7 +171,7 @@ export const iconStyle: Record<Exclude<WinId, "welcome">, { label: string; mark:
   course: { label: "CourseWorkspace", mark: "C", gradient: projectById.course.gradient, shortcut: "2" },
   deepunpack: { label: "DeepUnpack", mark: "D", gradient: projectById.deepunpack.gradient, shortcut: "3" },
   lightskip: { label: "LightSkip", mark: "L", gradient: projectById.lightskip.gradient, shortcut: "4" },
-  xiangqi: { label: "XiangqiStudio", mark: "象", gradient: projectById.xiangqi.gradient },
+  xiangqi: { label: "CEL", mark: "象", gradient: projectById.xiangqi.gradient },
   about: { label: "关于", mark: "i", gradient: "linear-gradient(145deg,#94A3B8,#334155)" },
   finder: { label: "更多", mark: "+", gradient: "linear-gradient(145deg,#6366F1,#4338CA)" },
 };
