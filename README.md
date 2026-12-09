@@ -18,7 +18,7 @@
 | **[DeepUnpack（解到底）](https://github.com/Qiuizi/DeepUnpack)** | 多层嵌套与加密压缩包一键递归解压、自动展平目录、文件筛选预览与批量整理重命名 | Tauri · Rust · React |
 | **[CourseWorkspace](https://github.com/Qiuizi/CourseDesk)** | 本地优先的双平台课程工作台，统一查看在课、随堂题、签到与作业，支持普通 / 开发者双界面 | TypeScript · [Website](https://qiuizi.github.io/CourseDesk/) |
 | **[轻跳 · LightSkip](https://github.com/Qiuizi/LightSkip)** | 零 `INTERNET` 权限、无第三方依赖的纯本地 Android 开屏广告自动跳过工具，默认白名单生效 | Pure Java · Android SDK |
-| **[XiangqiStudio](https://github.com/Qiuizi/XiangqiStudio)** | 基于 Pikafish 引擎的本地中国象棋分析与复盘桌面工具 | TypeScript · Tauri |
+| **[CEL · Chess Engine Lab](https://github.com/Qiuizi/CEL)** | 中国象棋、国际象棋、五子棋、围棋的对弈与分析工作台。桌面可接入 Pikafish、Stockfish、Rapfi、KataGo | Vue · TypeScript · Tauri · [在线试玩](https://qiuizi.github.io/CEL/play/) |
 
 ---
 

@@ -44,12 +44,18 @@ export function releaseLabel(name: string, release?: ReleaseInfo) {
 export function ProjectLinks({ project, release }: { project: Project; release?: ReleaseInfo }) {
   const href = releaseHref(project, release);
   const hasDownload = Boolean(project.repo);
+  const isCel = project.id === "xiangqi";
   return (
     <div className="link-block">
       <div className="win-actions">
+        {isCel && project.website ? (
+          <ExternalLink className="w-link w-primary" href={`${project.website}play/`}>
+            在线试玩 ↗
+          </ExternalLink>
+        ) : null}
         {hasDownload ? (
-          <ExternalLink className="w-link w-primary" href={href}>
-            {releaseLabel(project.name, release)}
+          <ExternalLink className={isCel ? "w-link w-ghost" : "w-link w-primary"} href={href}>
+            {isCel && release?.tag === "v1.0.0" ? "Windows 旧版 v1.0.0" : releaseLabel(project.name, release)}
           </ExternalLink>
         ) : null}
         {project.website ? (
