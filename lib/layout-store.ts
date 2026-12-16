@@ -14,7 +14,7 @@ export type StoredWindow = {
 };
 
 export type StoredLayout = {
-  v: 1;
+  v: 2;
   focused: WinId;
   windows: Partial<Record<WinId, StoredWindow>>;
 };
@@ -45,9 +45,9 @@ export function readLayout(): StoredLayout | null {
     const raw = localStorage.getItem(LAYOUT_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw) as Partial<StoredLayout>;
-    if (data.v !== 1 || !data.windows || typeof data.windows !== "object") return null;
+    if (data.v !== 2 || !data.windows || typeof data.windows !== "object") return null;
     return {
-      v: 1,
+      v: 2,
       focused: isWinId(data.focused) ? data.focused : "welcome",
       windows: data.windows,
     };

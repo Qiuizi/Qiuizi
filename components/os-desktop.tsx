@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Aurora } from "@/components/aurora";
 import { ExternalLink } from "@/components/external-link";
 import { MobileHome } from "@/components/mobile-home";
 import { Spotlight, type SpotlightCommand } from "@/components/spotlight";
-import { WindowSurface, releaseHref, releaseLabel, type DemoState, type PanelTab } from "@/components/window-surface";
+import { ProjectLinks, WindowSurface, releaseHref, releaseLabel, type DemoState, type PanelTab } from "@/components/window-surface";
 import {
   dockItems,
   finderItems,
@@ -21,6 +22,7 @@ import {
   windowOrder,
   type Geom,
   type IslandMode,
+  type ProjectShot,
   type WinId,
 } from "@/data/os";
 import { LAYOUT_KEY, readLayout, readMotion, sanitizeWindow, writeLayout, writeMotion, type StoredLayout } from "@/lib/layout-store";
@@ -40,16 +42,31 @@ type Edge = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 const EDGES: Edge[] = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
 const MIN_W = 300;
 const MIN_H = 220;
-const ISLAND_CLEAR = 76;
+const ISLAND_CLEAR = 70;
+const WIDE_DUAL_MIN_W = 1220;
 
-function buildWindows(): Win[] {
+function buildWindows(dualLaunch = false): Win[] {
   return windowOrder.map((id, index) => ({
     id,
     geom: homeLayout[id],
-    z: 12 + index,
-    hidden: id !== "welcome",
+    z: id === "welcome" ? 20 : id === "qisland" && dualLaunch ? 19 : 12 + index,
+    hidden: dualLaunch ? id !== "welcome" && id !== "qisland" : id !== "welcome",
     max: false,
   }));
+}
+
+function parseAppParam(raw: string | null): WinId | null {
+  if (!raw) return null;
+  const key = raw.trim().toLowerCase();
+  if (key === "cel" || key === "xiangqi") return "xiangqi";
+  if (key === "coursedesk" || key === "courseworkspace" || key === "course") return "course";
+  if ((windowOrder as readonly string[]).includes(key)) return key as WinId;
+  return null;
+}
+
+function parseTabParam(raw: string | null): PanelTab | null {
+  if (raw === "demo" || raw === "dive") return raw;
+  return null;
 }
 
 function reducedMotion() {
@@ -72,15 +89,20 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
   const [motionOn, setMotionOn] = useState(true);
   const [reduceMotionOn, setReduceMotionOn] = useState(false);
   const [palette, setPalette] = useState(false);
+  const [osMenu, setOsMenu] = useState(false);
+  const [previewShot, setPreviewShot] = useState<ProjectShot | null>(null);
   const [sheet, setSheet] = useState<WinId | null>(null);
   const [mobile, setMobile] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const desktopRef = useRef<HTMLDivElement>(null);
   const dockRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const zRef = useRef(30);
   const latest = useRef<{
     palette: boolean;
+    osMenu: boolean;
+    previewShot: ProjectShot | null;
     sheet: WinId | null;
     openWin: (id: WinId, tab?: PanelTab) => void;
     hideWin: (id: WinId) => void;
@@ -88,6 +110,8 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
     copyEmail: () => void;
   }>({
     palette: false,
+    osMenu: false,
+    previewShot: null,
     sheet: null,
     openWin: () => undefined,
     hideWin: () => undefined,
@@ -196,16 +220,23 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
       /* Ignore private-mode failures. */
     }
     zRef.current = 30;
-    setWindows(buildWindows().map((win) => ({ ...win, geom: clamp(win.geom) })));
+    const dual = !isMobile() && box().w >= WIDE_DUAL_MIN_W;
+    setWindows(buildWindows(dual).map((win) => ({ ...win, geom: clamp(win.geom) })));
     setFocused("welcome");
     setTabs({});
     setPalette(false);
+    setOsMenu(false);
+    setPreviewShot(null);
     setSheet(null);
+    if (window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   }
 
   function openWin(id: WinId, tab: PanelTab = "demo") {
     setTabs((current) => ({ ...current, [id]: tab }));
     setPalette(false);
+    setOsMenu(false);
     if (isMobile()) {
       setSheet(id === "welcome" ? null : id);
       return;
@@ -245,7 +276,7 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
   }
 
   useLayoutEffect(() => {
-    latest.current = { palette, sheet, openWin, hideWin, resetLayout, copyEmail };
+    latest.current = { palette, osMenu, previewShot, sheet, openWin, hideWin, resetLayout, copyEmail };
   });
 
   useLayoutEffect(() => {
@@ -260,24 +291,41 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
     media.addEventListener("change", applyViewport);
     motionMedia.addEventListener("change", applyMotion);
 
+    const params = new URLSearchParams(window.location.search);
+    const urlApp = parseAppParam(params.get("app"));
+    const urlTab = parseTabParam(params.get("tab"));
+
     const saved = readLayout();
     const motion = readMotion();
     if (motion !== null) setMotionOn(motion);
+
+    const dual = !media.matches && box().w >= WIDE_DUAL_MIN_W;
+    let nextWindows = buildWindows(dual).map((win) => ({ ...win, geom: clamp(win.geom) }));
+    let nextFocused: WinId = "welcome";
+
     if (saved) {
       let maxZ = 30;
-      const next = buildWindows().map((win) => {
+      nextWindows = buildWindows(false).map((win) => {
         const item = sanitizeWindow(saved.windows[win.id]);
         if (!item) return { ...win, geom: clamp(win.geom) };
         maxZ = Math.max(maxZ, item.z);
         return { ...win, hidden: item.hidden, max: item.max, z: item.z, geom: clamp({ x: item.x, y: item.y, w: item.w, h: item.h }) };
       });
-      const visible = next.find((win) => win.id === saved.focused && !win.hidden) ?? next.find((win) => !win.hidden);
+      const visible = nextWindows.find((win) => win.id === saved.focused && !win.hidden) ?? nextWindows.find((win) => !win.hidden);
       zRef.current = maxZ;
-      setWindows(next);
-      setFocused(visible?.id ?? "welcome");
-    } else {
-      setWindows((current) => current.map((win) => ({ ...win, geom: clamp(win.geom) })));
+      nextFocused = visible?.id ?? "welcome";
     }
+
+    if (urlApp) {
+      const z = ++zRef.current;
+      nextWindows = nextWindows.map((win) => (win.id === urlApp ? { ...win, hidden: false, z } : win));
+      nextFocused = urlApp;
+      if (urlTab) setTabs((current) => ({ ...current, [urlApp]: urlTab }));
+      if (media.matches && urlApp !== "welcome") setSheet(urlApp);
+    }
+
+    setWindows(nextWindows);
+    setFocused(nextFocused);
     setHydrated(true);
     /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -302,7 +350,7 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
     if (!hydrated) return;
     const id = window.setTimeout(() => {
       const layout: StoredLayout = {
-        v: 1,
+        v: 2,
         focused,
         windows: Object.fromEntries(
           windows.map((win) => [win.id, { x: win.geom.x, y: win.geom.y, w: win.geom.w, h: win.geom.h, hidden: win.hidden, max: win.max, z: win.z }]),
@@ -325,21 +373,64 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
   }, [toast]);
 
   useEffect(() => {
+    if (!hydrated) return;
+    const activeId = mobile ? sheet : focused;
+    const url = new URL(window.location.href);
+    if (!activeId || activeId === "welcome") {
+      if (url.searchParams.has("app") || url.searchParams.has("tab")) {
+        url.searchParams.delete("app");
+        url.searchParams.delete("tab");
+        window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      }
+      return;
+    }
+    const appSlug = activeId === "xiangqi" ? "cel" : activeId;
+    url.searchParams.set("app", appSlug);
+    const activeTab = isProjectId(activeId) ? (tabs[activeId] ?? "demo") : null;
+    if (activeTab === "dive") url.searchParams.set("tab", "dive");
+    else url.searchParams.delete("tab");
+    const nextHref = `${url.pathname}${url.search}${url.hash}`;
+    if (nextHref !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      window.history.replaceState(null, "", nextHref);
+    }
+  }, [hydrated, mobile, sheet, focused, tabs]);
+
+  useEffect(() => {
+    if (!osMenu) return;
+    function onPointerDown(event: PointerEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setOsMenu(false);
+      }
+    }
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => window.removeEventListener("pointerdown", onPointerDown);
+  }, [osMenu]);
+
+  useEffect(() => {
     function onKey(event: KeyboardEvent) {
       const key = event.key;
       if ((event.metaKey || event.ctrlKey) && key.toLowerCase() === "k") {
         event.preventDefault();
+        setOsMenu(false);
         setPalette((open) => !open);
         return;
       }
-      if (latest.current.palette) {
-        if (key === "Escape") {
+      if (key === "Escape") {
+        if (latest.current.previewShot) {
+          event.preventDefault();
+          setPreviewShot(null);
+          return;
+        }
+        if (latest.current.osMenu) {
+          event.preventDefault();
+          setOsMenu(false);
+          return;
+        }
+        if (latest.current.palette) {
           event.preventDefault();
           setPalette(false);
+          return;
         }
-        return;
-      }
-      if (key === "Escape") {
         event.preventDefault();
         if (latest.current.sheet) {
           setSheet(null);
@@ -348,6 +439,7 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
         latest.current.hideWin("finder");
         return;
       }
+      if (latest.current.palette || latest.current.previewShot) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
       if (!event.metaKey && !event.ctrlKey && !event.altKey && key >= "1" && key <= "4") {
@@ -492,7 +584,7 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
       id: "reset-layout",
       group: "操作",
       title: "重置布局",
-      hint: "回到欢迎窗口",
+      hint: "回到默认双窗",
       keywords: "重置 布局 reset layout",
       pinned: true,
       run: () => latest.current.resetLayout(),
@@ -510,7 +602,7 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
       id: "open-about",
       group: "项目",
       title: "关于 Qiuizi",
-      hint: "GitHub 与邮箱",
+      hint: "理念、GitHub 与邮箱",
       keywords: "about 关于 联系 github",
       pinned: true,
       run: () => latest.current.openWin("about"),
@@ -598,21 +690,74 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
     setIsland((mode) => (mode === "focus" ? "media" : mode === "media" ? "alert" : "focus"));
   }
 
+  const motionLabel = reduceMotionOn ? "动效 · 静止" : motionOn ? "动效 · 开" : "动效 · 关";
+
   return (
     <div className="os-root" data-hydrated={hydrated ? "true" : "false"} data-viewport={mobile ? "mobile" : "desktop"}>
       <Aurora playing={wallpaperPlaying} />
       <div className="wallpaper-watermark" aria-hidden="true">
         Qiuizi
       </div>
-      <h1 className="sr-only">Qiuizi OS</h1>
+      <h1 className="sr-only">Qiuizi OS — {site.positioning}</h1>
       <p className="sr-only">按 Command 或 Control 加 K 打开搜索。数字键 1 到 4 打开旗舰窗口，Escape 关闭搜索或 Finder。</p>
 
       <div className="desktop-shell" inert={mobile ? true : undefined}>
         <header className="menubar">
-          <div className="mb-left">
-            <button className="mb-brand" type="button" onClick={() => openWin("welcome")}>
-              ◆ Qiuizi OS
-            </button>
+          <div className="mb-left" ref={menuRef}>
+            <div className="mb-brand-wrap">
+              <button
+                className={`mb-brand${osMenu ? " is-open" : ""}`}
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={osMenu}
+                onClick={() => setOsMenu((open) => !open)}
+              >
+                ◆ Qiuizi OS
+              </button>
+              {osMenu ? (
+                <div className="mb-menu" role="menu" aria-label="Qiuizi OS 系统菜单">
+                  <button type="button" role="menuitem" onClick={() => openWin("welcome")}>
+                    <span>欢迎工作台</span>
+                    <em>主页</em>
+                  </button>
+                  <button type="button" role="menuitem" onClick={() => openWin("about")}>
+                    <span>关于 Qiuizi</span>
+                    <em>理念与联系</em>
+                  </button>
+                  <button type="button" role="menuitem" onClick={() => openWin("finder")}>
+                    <span>更多作品</span>
+                    <em>Finder</em>
+                  </button>
+                  <div className="mb-sep" role="separator" />
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setOsMenu(false);
+                      setPalette(true);
+                    }}
+                  >
+                    <span>搜索命令面板</span>
+                    <em>⌘K</em>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMotionOn((value) => !value);
+                      setOsMenu(false);
+                    }}
+                  >
+                    <span>背景流光动效</span>
+                    <em>{reduceMotionOn ? "系统已减弱" : motionOn ? "已开启" : "已暂停"}</em>
+                  </button>
+                  <button type="button" role="menuitem" onClick={resetLayout}>
+                    <span>重置桌面布局</span>
+                    <em>还原双窗</em>
+                  </button>
+                </div>
+              ) : null}
+            </div>
             <button className="mb-btn" type="button" onClick={resetLayout}>
               重置布局
             </button>
@@ -629,14 +774,15 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
               <kbd>⌘K</kbd>
             </button>
             <button
-              className={`mb-btn${wallpaperPlaying ? " is-on" : ""}`}
+              className={`mb-btn mb-motion${wallpaperPlaying ? " is-on" : ""}`}
               type="button"
               aria-pressed={motionOn}
               aria-label={reduceMotionOn ? "系统已请求减少动效，壁纸保持静止" : motionOn ? "暂停背景动效" : "播放背景动效"}
               title={reduceMotionOn ? "系统已请求减少动效" : undefined}
               onClick={() => setMotionOn((value) => !value)}
             >
-              动效
+              <span className={`mb-dot${wallpaperPlaying ? " is-on" : ""}`} aria-hidden="true" />
+              {motionLabel}
             </button>
             <ExternalLink href={site.github} className="mb-gh">
               GitHub ↗
@@ -646,15 +792,16 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
 
         <button
           type="button"
-          className={`os-island${island === "alert" ? " expanded" : ""}`}
+          className={`os-island${island === "alert" && !toast ? " expanded" : ""}${toast ? " is-toast" : ""}`}
           onClick={cycleIsland}
-          aria-label={`Qisland 灵动岛，当前${islandView.title}，点击切换形态`}
+          aria-live="polite"
+          aria-label={toast ? `${toast}：${site.email}` : `Qisland 灵动岛，当前${islandView.title}，点击切换形态`}
         >
           <span className="oi-main">
             <span className="oi-dot" aria-hidden="true" />
-            <span className="oi-title">{islandView.title}</span>
+            <span className="oi-title">{toast ? toast : islandView.title}</span>
           </span>
-          <span className="oi-val">{islandView.value}</span>
+          <span className="oi-val">{toast ? site.email : islandView.value}</span>
         </button>
 
         <main ref={desktopRef} className="desktop" id="desktop">
@@ -668,17 +815,7 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
                   <span className="d-icon desk-mark" style={{ background: icon.gradient }} aria-hidden="true">
                     {icon.mark}
                   </span>
-                  <span className="desk-label">
-                    {id === "course" ? (
-                      <>
-                        Course
-                        <br />
-                        Workspace
-                      </>
-                    ) : (
-                      icon.label
-                    )}
-                  </span>
+                  <span className="desk-label">{icon.label}</span>
                 </button>
               );
             })}
@@ -715,10 +852,10 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
                 >
                   <div className="traffic">
                     <button className="t-close" type="button" aria-label={`关闭${chrome.appName}`} onClick={() => hideWin(win.id)}>
-                      <span />
+                      <span aria-hidden="true" />
                     </button>
                     <button className="t-min" type="button" aria-label={`最小化${chrome.appName}`} onClick={() => hideWin(win.id)}>
-                      <span />
+                      <span aria-hidden="true" />
                     </button>
                     <button
                       className="t-max"
@@ -727,7 +864,7 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
                       aria-pressed={win.max}
                       onClick={() => toggleMax(win.id)}
                     >
-                      <span />
+                      <span aria-hidden="true" />
                     </button>
                   </div>
                   <div className="win-title">{chrome.title}</div>
@@ -743,8 +880,15 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
                     onCopyEmail={copyEmail}
                     onOpen={openWin}
                     onXiangqiInteract={() => focusWin("xiangqi")}
+                    onPreviewShot={(shot) => setPreviewShot(shot)}
+                    showLinks={!project}
                   />
                 </div>
+                {project ? (
+                  <footer className="win-foot">
+                    <ProjectLinks project={project} release={release} />
+                  </footer>
+                ) : null}
               </section>
             );
           })}
@@ -753,11 +897,22 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
         <nav ref={dockRef} className="dock-bar" aria-label="Qiuizi OS Dock">
           {dockItems.map((id) => {
             const icon = iconStyle[id];
+            const tip = icon.label === "更多" ? "更多作品" : icon.label;
             const win = windows.find((entry) => entry.id === id);
             const open = Boolean(win && !win.hidden);
             return (
-              <button key={id} type="button" className="d-app" aria-pressed={open} aria-keyshortcuts={icon.shortcut} onClick={() => onDock(id)}>
-                <span className="d-tip">{icon.label === "更多" ? "更多作品" : icon.label}</span>
+              <button
+                key={id}
+                type="button"
+                className="d-app"
+                aria-label={`打开或收起 ${tip}`}
+                aria-pressed={open}
+                aria-keyshortcuts={icon.shortcut}
+                onClick={() => onDock(id)}
+              >
+                <span className="d-tip" aria-hidden="true">
+                  {tip}
+                </span>
                 <span className="d-icon" style={{ background: icon.gradient }} aria-hidden="true">
                   {icon.mark}
                 </span>
@@ -782,13 +937,37 @@ export function OsDesktop({ releases }: { releases: ReleaseMap }) {
           onClose={() => setSheet(null)}
           onSearch={() => setPalette(true)}
           onCopyEmail={copyEmail}
+          onPreviewShot={(shot) => setPreviewShot(shot)}
         />
       </div>
 
       {palette ? <Spotlight commands={commands} onClose={() => setPalette(false)} /> : null}
-      {toast ? (
-        <div className="toast" role="status">
-          {toast}
+      {previewShot ? (
+        <div className="lightbox-root">
+          <button type="button" className="lightbox-backdrop" aria-label="关闭大图预览" onClick={() => setPreviewShot(null)} />
+          <div className="lightbox-panel" role="dialog" aria-modal="true" aria-label={previewShot.alt}>
+            <header className="lightbox-head">
+              <span>{previewShot.caption}</span>
+              <button type="button" className="lightbox-close" onClick={() => setPreviewShot(null)}>
+                关闭
+              </button>
+            </header>
+            <div className="lightbox-body">
+              <Image
+                src={previewShot.src}
+                width={previewShot.width}
+                height={previewShot.height}
+                alt={previewShot.alt}
+                sizes="90vw"
+                priority
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {mobile && toast ? (
+        <div className="toast toast-mobile" role="status" aria-live="polite">
+          {toast} · {site.email}
         </div>
       ) : null}
     </div>

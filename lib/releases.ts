@@ -1,4 +1,4 @@
-export const releaseRepos = ["Qisland", "DeepUnpack", "LightSkip", "CEL", "info-station"] as const;
+export const releaseRepos = ["Qisland", "CourseDesk", "DeepUnpack", "LightSkip", "CEL", "info-station"] as const;
 
 export type ReleaseRepo = (typeof releaseRepos)[number];
 

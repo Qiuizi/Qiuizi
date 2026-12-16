@@ -54,8 +54,8 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", gap: 22, fontSize: 22, color: "#b7c3d6" }}>
           <div>Qisland</div>
+          <div>CourseDesk</div>
           <div>DeepUnpack</div>
-          <div>CourseWorkspace</div>
           <div>LightSkip</div>
           <div>CEL</div>
         </div>

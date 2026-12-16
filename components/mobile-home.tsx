@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { iconStyle, projectById, type WinId } from "@/data/os";
+import { ExternalLink } from "@/components/external-link";
+import { iconStyle, projectById, type ProjectShot, type WinId } from "@/data/os";
 import type { ReleaseMap } from "@/lib/releases";
 import { site } from "@/lib/site";
 import { ProjectLinks, WindowSurface, type DemoState, type PanelTab } from "@/components/window-surface";
@@ -16,6 +17,7 @@ type MobileHomeProps = {
   onClose: () => void;
   onSearch: () => void;
   onCopyEmail: () => void;
+  onPreviewShot: (shot: ProjectShot) => void;
 };
 
 const gridOrder: Exclude<WinId, "welcome" | "qisland">[] = ["xiangqi", "course", "deepunpack", "lightskip", "about", "finder"];
@@ -33,9 +35,12 @@ export function MobileHome(props: MobileHomeProps) {
         <button type="button" className="m-search" onClick={onSearch}>
           搜索
         </button>
-        <button type="button" className="m-mail" onClick={onCopyEmail}>
+        <button type="button" className="m-mail" onClick={onCopyEmail} aria-label={`复制邮箱 ${site.email}`}>
           {site.email}
         </button>
+        <ExternalLink href={site.github} className="m-gh">
+          GitHub ↗
+        </ExternalLink>
       </div>
       <button type="button" className="m-feature" onClick={() => onOpen("qisland", "demo")}>
         <span className="d-icon m-mark" style={{ background: qisland.gradient }} aria-hidden="true">
@@ -43,14 +48,26 @@ export function MobileHome(props: MobileHomeProps) {
         </span>
         <span className="m-copy">
           <strong>Qisland</strong>
-          <em>{releases.Qisland.tag ? `${releases.Qisland.tag} · Windows 灵动岛` : "Windows 顶部灵动岛"}</em>
+          <em>{releases.Qisland.tag ? `${releases.Qisland.tag} · ${qisland.tagline}` : qisland.tagline}</em>
         </span>
         <span className="m-go">打开</span>
       </button>
       <div className="m-grid">
         {gridOrder.map((id) => {
           const icon = iconStyle[id];
+          const project = id === "course" || id === "deepunpack" || id === "lightskip" || id === "xiangqi" ? projectById[id] : null;
+          const release = project?.repo ? releases[project.repo] : undefined;
           const wide = id === "xiangqi" || id === "finder";
+          const subline =
+            id === "xiangqi"
+              ? `${release?.tag ? `${release.tag} · ` : ""}可对弈 · 四棋种分析`
+              : id === "about"
+                ? "开发理念与联系"
+                : id === "finder"
+                  ? "其余在线作品与源码"
+                  : project
+                    ? `${release?.tag ? `${release.tag} · ` : ""}${project.tagline}`
+                    : "打开";
           return (
             <button
               key={id}
@@ -63,7 +80,7 @@ export function MobileHome(props: MobileHomeProps) {
               </span>
               <span className="m-copy">
                 <strong>{icon.label === "更多" ? "更多作品" : icon.label === "关于" ? "关于 Qiuizi" : icon.label}</strong>
-                <em>{id === "xiangqi" ? "可对弈" : id === "about" ? "联系与定位" : id === "finder" ? "其余在线作品" : "打开"}</em>
+                <em>{subline}</em>
               </span>
             </button>
           );
@@ -83,6 +100,7 @@ function MobileSheet({
   onClose,
   onCopyEmail,
   onOpen,
+  onPreviewShot,
 }: MobileHomeProps & { sheet: WinId }) {
   const panelRef = useRef<HTMLElement>(null);
   const project = sheet === "qisland" || sheet === "course" || sheet === "deepunpack" || sheet === "lightskip" || sheet === "xiangqi" ? projectById[sheet] : null;
@@ -136,6 +154,7 @@ function MobileSheet({
             demo={demo}
             onCopyEmail={onCopyEmail}
             onOpen={onOpen}
+            onPreviewShot={onPreviewShot}
             showLinks={!project}
           />
         </div>

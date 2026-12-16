@@ -64,19 +64,24 @@ export function Spotlight({ commands, onClose }: { commands: SpotlightCommand[];
     <div className="spot-root">
       <button type="button" className="spot-backdrop" aria-label="关闭搜索" onClick={onClose} />
       <div className="spot-panel" role="dialog" aria-modal="true" aria-label="Spotlight 搜索">
-        <input
-          ref={inputRef}
-          className="spot-input"
-          value={query}
-          placeholder="搜索项目、演示、下载或操作"
-          aria-label="搜索 Qiuizi OS"
-          aria-controls="spotlight-list"
-          aria-activedescendant={results[index] ? `spot-${results[index].id}` : undefined}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setActive(0);
-          }}
-        />
+        <div className="spot-head">
+          <input
+            ref={inputRef}
+            className="spot-input"
+            value={query}
+            placeholder="搜索项目、演示、下载或操作…"
+            aria-label="搜索 Qiuizi OS"
+            aria-controls="spotlight-list"
+            aria-activedescendant={results[index] ? `spot-${results[index].id}` : undefined}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActive(0);
+            }}
+          />
+          <button type="button" className="spot-close" onClick={onClose} aria-label="关闭搜索">
+            关闭
+          </button>
+        </div>
         <div ref={listRef} id="spotlight-list" className="spot-list" role="listbox">
           {results.length === 0 ? <p className="spot-empty">没有匹配的条目</p> : null}
           {results.map((command, itemIndex) => {

@@ -1,9 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { ExternalLink } from "@/components/external-link";
 import { XiangqiBoard } from "@/components/xiangqi-board";
-import { courseNotes, finderItems, islandText, projectById, type IslandMode, type Project, type WinId } from "@/data/os";
+import {
+  courseNotes,
+  finderItems,
+  flagshipOrder,
+  islandText,
+  projectById,
+  type IslandMode,
+  type Project,
+  type ProjectShot,
+  type WinId,
+} from "@/data/os";
 import type { ReleaseInfo, ReleaseMap } from "@/lib/releases";
 import { site } from "@/lib/site";
 
@@ -27,6 +38,7 @@ type SurfaceProps = {
   onCopyEmail: () => void;
   onOpen: (id: WinId, tab?: PanelTab) => void;
   onXiangqiInteract?: () => void;
+  onPreviewShot?: (shot: ProjectShot) => void;
   showLinks?: boolean;
 };
 
@@ -72,31 +84,72 @@ export function ProjectLinks({ project, release }: { project: Project; release?:
   );
 }
 
-export function WindowSurface({ id, releases, tab, onTab, demo, onCopyEmail, onOpen, onXiangqiInteract, showLinks = true }: SurfaceProps) {
+export function WindowSurface({
+  id,
+  releases,
+  tab,
+  onTab,
+  demo,
+  onCopyEmail,
+  onOpen,
+  onXiangqiInteract,
+  onPreviewShot,
+  showLinks = true,
+}: SurfaceProps) {
   if (id === "welcome") {
     const featured = projectById.qisland;
     const release = releases.Qisland;
+    const showcaseIds = [...flagshipOrder.filter((item) => item !== "qisland"), "xiangqi"] as const;
     return (
       <div className="welcome">
         <p className="welcome-kicker">Qiuizi</p>
         <h2 className="welcome-title">{site.positioning}</h2>
-        <p className="welcome-copy">先开着这一扇窗。其余应用停在右侧图标和 Dock 里，按 ⌘K 或 Ctrl+K 搜索项目、演示和下载。</p>
+        <p className="welcome-copy">桌面与 Android 实用工具工作台。右侧已可直接体验代表作，或按 ⌘K / Ctrl+K 搜索演示与安装包。</p>
         <div className="welcome-feature">
           <span className="d-icon desk-mark" style={{ background: featured.gradient }} aria-hidden="true">
             {featured.mark}
           </span>
           <span className="welcome-feature-copy">
             <strong>Qisland</strong>
-            <em>{release.tag ?? "Windows 顶部灵动岛"}</em>
+            <em>{release.tag ? `${release.tag} · ${featured.tagline}` : featured.tagline}</em>
           </span>
           <button type="button" className="w-link w-primary" onClick={() => onOpen("qisland", "demo")}>
             打开
           </button>
         </div>
-        <div className="welcome-meta">
-          <span>桌面与 Android</span>
-          <span>可交互演示</span>
-          <span>GitHub Releases</span>
+        <div className="welcome-grid" aria-label="精选项目">
+          {showcaseIds.map((itemId) => {
+            const item = projectById[itemId];
+            const itemRelease = item.repo ? releases[item.repo] : undefined;
+            return (
+              <button key={item.id} type="button" className="welcome-app" onClick={() => onOpen(item.id, "demo")}>
+                <span className="d-icon welcome-mark" style={{ background: item.gradient }} aria-hidden="true">
+                  {item.mark}
+                </span>
+                <span className="welcome-app-copy">
+                  <strong>
+                    {item.name}
+                    {itemRelease?.tag ? <span className="welcome-ver">{itemRelease.tag}</span> : null}
+                  </strong>
+                  <em>{item.tagline}</em>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="welcome-foot">
+          <div className="win-actions">
+            <button type="button" className="w-link w-ghost" onClick={() => onOpen("about")}>
+              关于 Qiuizi
+            </button>
+            <button type="button" className="w-link w-ghost" onClick={() => onOpen("finder")}>
+              更多作品
+            </button>
+          </div>
+          <div className="welcome-meta">
+            <span>本地优先</span>
+            <span>交互演示</span>
+          </div>
         </div>
       </div>
     );
@@ -106,8 +159,11 @@ export function WindowSurface({ id, releases, tab, onTab, demo, onCopyEmail, onO
     return (
       <div className="about">
         <p className="welcome-kicker">关于 Qiuizi</p>
-        <h2 className="welcome-title">{site.positioning}</h2>
-        <p className="welcome-copy">公开身份只有 Qiuizi。作品在 GitHub，邮件可以一键复制。</p>
+        <h2 className="welcome-title">本地优先、不抢焦点、把复杂留给自己</h2>
+        <p className="welcome-copy">
+          做桌面与移动端工具时，优先选择原生性能、纯本地处理与低干扰交互——不弹多余窗口，也不索取无关权限。
+        </p>
+        <p className="welcome-copy">公开身份只用 Qiuizi，代表作源码与发行版都在 GitHub，欢迎体验或提 Issue。</p>
         <ul className="stack-row">
           {site.focus.map((item) => (
             <li key={item}>{item}</li>
@@ -160,6 +216,34 @@ export function WindowSurface({ id, releases, tab, onTab, demo, onCopyEmail, onO
               ))}
             </ul>
           </section>
+          {project.shots.length > 0 ? (
+            <section>
+              <h3>界面实拍</h3>
+              <div className={`shot-grid${project.shots.some((shot) => shot.portrait) ? " is-portrait" : ""}`}>
+                {project.shots.map((shot) => (
+                  <button
+                    key={shot.src}
+                    type="button"
+                    className={`shot-card${shot.portrait ? " is-portrait" : ""}`}
+                    onClick={() => onPreviewShot?.(shot)}
+                    aria-label={`放大查看 ${shot.caption}`}
+                  >
+                    <span className="shot-frame">
+                      <Image
+                        src={shot.src}
+                        width={shot.width}
+                        height={shot.height}
+                        alt={shot.alt}
+                        loading="eager"
+                        sizes="(max-width: 767px) 84vw, 320px"
+                      />
+                    </span>
+                    <span className="shot-cap">{shot.caption}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <h3 className="dive-label">交互演示</h3>
         </div>
       ) : (
@@ -335,28 +419,40 @@ function FinderBody({ releases }: { releases: ReleaseMap }) {
   return (
     <div className="finder-list">
       {finderItems.map((item) => {
-        const release = "releaseRepo" in item ? releases[item.releaseRepo] : undefined;
-        if (!release) {
+        const release = item.releaseRepo ? releases[item.releaseRepo] : undefined;
+        if (release || item.liveUrl) {
           return (
-            <ExternalLink key={item.name} className="finder-item" href={item.href}>
-              <span>
+            <div key={item.name} className="finder-item">
+              <span className="finder-main">
                 <span className="fi-name">{item.name}</span>
                 <span className="fi-sub">{item.detail}</span>
               </span>
-              <span className="fi-go">{item.action}</span>
-            </ExternalLink>
+              <span className="finder-actions">
+                {item.liveUrl ? (
+                  <ExternalLink className="fi-go" href={item.liveUrl}>
+                    {item.liveLabel ?? "体验 ↗"}
+                  </ExternalLink>
+                ) : null}
+                {release ? (
+                  <ExternalLink className="fi-go" href={release.downloadUrl ?? release.url}>
+                    {release.tag ? `下载 ${release.tag}` : "Releases"}
+                  </ExternalLink>
+                ) : null}
+                <ExternalLink className="fi-pill" href={item.href}>
+                  {item.action}
+                </ExternalLink>
+              </span>
+            </div>
           );
         }
         return (
-          <div key={item.name} className="finder-item">
-            <ExternalLink className="finder-main" href={item.href}>
+          <ExternalLink key={item.name} className="finder-item" href={item.href}>
+            <span className="finder-main">
               <span className="fi-name">{item.name}</span>
               <span className="fi-sub">{item.detail}</span>
-            </ExternalLink>
-            <ExternalLink className="fi-go" href={release.downloadUrl ?? release.url}>
-              {release.tag ? `下载 ${release.tag}` : "Releases"}
-            </ExternalLink>
-          </div>
+            </span>
+            <span className="fi-go">{item.action}</span>
+          </ExternalLink>
         );
       })}
     </div>
