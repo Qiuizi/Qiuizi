@@ -284,7 +284,7 @@ function updateReadme(reg, flagship, skills, active) {
       badge("followers", t.followers, "0891b2"),
       badge("flagship", t.flagship, "ea580c"),
       badge("skills", t.skills, "7c3aed"),
-    ].join("\n"),
+    ].join(" "),
   );
   lines.push("");
   lines.push("### `$` ls --shipping");
