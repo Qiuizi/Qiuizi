@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:05:07.150Z",
+  "generatedAt": "2026-12-21T16:05:29.115Z",
   "user": {
     "login": "Qiuizi",
     "name": "Qiuizi",
@@ -472,6 +472,38 @@
       "isNew": false
     },
     {
+      "name": "Qiuizi",
+      "displayName": "Qiuizi Registry",
+      "url": "https://github.com/Qiuizi/Qiuizi",
+      "description": "你正在看的这个站：Qiuizi Registry 的源码与 GitHub 主页 README。",
+      "descriptionOriginal": "Qiuizi OS — Interactive spatial desktop portfolio & GitHub profile",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "license": null,
+      "homepage": "https://qiuizi.vercel.app",
+      "topics": [
+        "desktop-os",
+        "nextjs",
+        "portfolio",
+        "webgl"
+      ],
+      "createdAt": "2026-04-18T17:03:03Z",
+      "pushedAt": "2026-12-21T16:05:11Z",
+      "archived": false,
+      "fork": false,
+      "category": "web",
+      "tier": "active",
+      "order": null,
+      "platform": "Next.js · Vercel",
+      "shots": [],
+      "problem": null,
+      "approach": null,
+      "latestRelease": null,
+      "releases": [],
+      "isNew": false
+    },
+    {
       "name": "ContextSaver",
       "displayName": "ContextSaver",
       "url": "https://github.com/Qiuizi/ContextSaver",
@@ -554,38 +586,6 @@
       "latestRelease": null,
       "releases": [],
       "isNew": true
-    },
-    {
-      "name": "Qiuizi",
-      "displayName": "Qiuizi Registry",
-      "url": "https://github.com/Qiuizi/Qiuizi",
-      "description": "你正在看的这个站：Qiuizi Registry 的源码与 GitHub 主页 README。",
-      "descriptionOriginal": "Qiuizi OS — Interactive spatial desktop portfolio & GitHub profile",
-      "language": "TypeScript",
-      "stars": 1,
-      "forks": 0,
-      "license": null,
-      "homepage": "https://qiuizi.vercel.app",
-      "topics": [
-        "desktop-os",
-        "nextjs",
-        "portfolio",
-        "webgl"
-      ],
-      "createdAt": "2026-04-18T17:03:03Z",
-      "pushedAt": "2026-12-16T12:48:29Z",
-      "archived": false,
-      "fork": false,
-      "category": "web",
-      "tier": "active",
-      "order": null,
-      "platform": "Next.js · Vercel",
-      "shots": [],
-      "problem": null,
-      "approach": null,
-      "latestRelease": null,
-      "releases": [],
-      "isNew": false
     },
     {
       "name": "fate",
