@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.title}`,
   },
   description: site.description,
-  applicationName: "Qiuizi OS",
+  applicationName: site.title,
   authors: [{ name: site.name, url: site.github }],
   creator: site.name,
   alternates: { canonical: "/" },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: `${site.title} — ${site.positioning}`,
     description: site.description,
     url: "/",
-    siteName: "Qiuizi OS",
+    siteName: site.title,
     locale: "zh_CN",
     type: "website",
   },
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070c",
-  colorScheme: "dark",
+  themeColor: "#EDF0F3",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -40,15 +40,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-CN">
-      <body>
-        <style
-          dangerouslySetInnerHTML={{
-            __html:
-              ".menubar,.os-island,.win,.dock-bar{backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%)}",
-          }}
-        />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

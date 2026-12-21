@@ -1,0 +1,49 @@
+name: Sync registry
+
+on:
+  schedule:
+    # 00:00 Asia/Shanghai (UTC+8)
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "data/curation.json"
+      - "scripts/sync-registry.mjs"
+      - "data/registry.json"
+      - "assets/terminal.svg"
+      - "README.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-registry
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync data, banner and README block
+        run: node scripts/sync-registry.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/registry.json assets/terminal.svg README.md
+          if git diff --cached --quiet; then
+            echo "Registry is already up to date."
+          else
+            git commit -m "chore: sync registry data"
+            git push
+          fi

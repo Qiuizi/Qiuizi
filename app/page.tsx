@@ -1,7 +1,6 @@
-import { OsDesktop } from "@/components/os-desktop";
-import { getReleases } from "@/lib/releases";
+import { registry } from "@/lib/registry";
+import { RegistryHome } from "@/components/registry-home";
 
-export default async function HomePage() {
-  const releases = await getReleases();
-  return <OsDesktop releases={releases} />;
+export default function Page() {
+  return <RegistryHome data={registry} />;
 }

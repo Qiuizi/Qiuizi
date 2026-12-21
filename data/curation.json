@@ -1,0 +1,214 @@
+{
+  "releaseRepos": [
+    "Qisland",
+    "CourseDesk",
+    "CEL",
+    "DeepUnpack",
+    "LightSkip",
+    "CourseManager",
+    "ClipScribe",
+    "fate",
+    "info-station",
+    "ContextSaver"
+  ],
+  "repos": {
+    "-": {
+      "displayName": "ai-engineering-from-scratch",
+      "zh": "fork 自 rohitg00/ai-engineering-from-scratch 的 AI 工程课程仓库。"
+    },
+    "Qisland": {
+      "category": "desktop",
+      "tier": "flagship",
+      "order": 1,
+      "platform": "Windows · C# WPF",
+      "zh": "Windows 顶部灵动岛：媒体播放、专注计时与轻提醒收进屏幕边缘一颗胶囊，不抢焦点、不弹窗。",
+      "problem": "媒体、专注计时和轻提醒在 Windows 上各自弹窗，容易把正在使用的窗口抢到后面。",
+      "approach": "在屏幕顶部放一颗不抢焦点的胶囊，把播放、计时、AI 审批和轻提醒收进同一处。",
+      "site": "https://qiuizi.github.io/Qisland/",
+      "shots": [
+        {
+          "src": "/shots/qisland-lyrics.png",
+          "alt": "Qisland 音乐卡片与逐字歌词界面",
+          "caption": "封面取色音乐卡片 · 逐字歌词"
+        },
+        {
+          "src": "/shots/qisland-codex.png",
+          "alt": "Qisland Codex 审批与 AI 用量界面",
+          "caption": "AI 命令行审批 · 用量提醒"
+        }
+      ]
+    },
+    "CourseDesk": {
+      "category": "desktop",
+      "tier": "flagship",
+      "order": 2,
+      "platform": "Windows · Electron",
+      "zh": "雨课堂 × 学习通 双平台课程工作台：一个窗口看在课、随堂题、签到与作业，支持普通 / 开发者双界面。",
+      "problem": "在课、随堂题、签到和作业分散在不同入口，课件与录音也不容易回到同一门课。",
+      "approach": "用本地优先的桌面工作台把这些入口收到一处，并保留普通 / 开发者双界面与接口变更检测。",
+      "site": "https://qiuizi.github.io/CourseDesk/",
+      "shots": [
+        {
+          "src": "/shots/coursedesk-overview.jpg",
+          "alt": "CourseDesk 普通模式今日总览界面",
+          "caption": "普通模式总览 · 课堂与任务一屏查看"
+        }
+      ]
+    },
+    "CEL": {
+      "displayName": "CEL",
+      "category": "desktop",
+      "tier": "flagship",
+      "order": 3,
+      "platform": "Web · Windows · Tauri",
+      "zh": "中国象棋、国际象棋、五子棋、围棋的对弈与分析工作台，可接入 Pikafish、Stockfish、Rapfi 与 KataGo。",
+      "problem": "练习不同棋种时，不必在多个工具之间来回切换。",
+      "approach": "网页提供内置对弈与分析，国际象棋支持 Stockfish；桌面端可分别接入 Pikafish、Stockfish、Rapfi 与 KataGo。",
+      "site": "https://qiuizi.github.io/CEL/",
+      "shots": [
+        {
+          "src": "/shots/cel-studio.png",
+          "alt": "CEL 桌面端中国象棋对弈与 Pikafish 局势分析界面",
+          "caption": "桌面工作台 · Pikafish 局势曲线与复盘"
+        }
+      ]
+    },
+    "DeepUnpack": {
+      "category": "desktop",
+      "tier": "flagship",
+      "order": 4,
+      "platform": "Windows · Tauri",
+      "zh": "多层嵌套与加密压缩包一键递归解压、自动展平目录，并做文件筛选预览与批量整理重命名。",
+      "problem": "压缩包里再套压缩包，再夹着 __MACOSX 和 .DS_Store，文件只能一层层手工拆开。",
+      "approach": "递归解压到底、自动识别伪装后缀并试探密码、展平目录清掉垃圾，再留下筛选预览和批量重命名。",
+      "site": "https://deepunpack.vercel.app/",
+      "shots": [
+        {
+          "src": "/shots/deepunpack-hero.png",
+          "alt": "DeepUnpack 暗色队列与多层解压界面",
+          "caption": "拖入队列 · 嵌套压缩包逐层解到底"
+        }
+      ]
+    },
+    "LightSkip": {
+      "category": "android",
+      "tier": "flagship",
+      "order": 5,
+      "platform": "Android · Java",
+      "zh": "零联网权限、纯本地运行的 Android 开屏广告自动跳过工具，默认白名单生效，内置 25 套规则。",
+      "problem": "开屏广告挡在应用前面，而不少跳过工具过度索取权限或自带第三方 SDK，让人不敢长期开启后台。",
+      "approach": "无障碍跳开屏完全离线判断，仅在检查更新或手动同步规则时联网；默认只在白名单里生效，并附上本地录制与国产 ROM 保活指引。",
+      "site": "https://qiuizi.github.io/LightSkip/",
+      "shots": [
+        {
+          "src": "/shots/lightskip-home.png",
+          "alt": "轻跳 LightSkip Android 首页状态与向导",
+          "caption": "首页总览 · 权限向导",
+          "portrait": true
+        },
+        {
+          "src": "/shots/lightskip-scope.png",
+          "alt": "轻跳 LightSkip 生效范围与白名单设置",
+          "caption": "默认白名单 · 25 套规则",
+          "portrait": true
+        }
+      ]
+    },
+    "CourseManager": {
+      "category": "desktop",
+      "tier": "active",
+      "platform": "Windows · Tauri",
+      "zh": "一门课，一个地方：课程资料、截止日期与学习问答桌面工作台。"
+    },
+    "ClipScribe": {
+      "category": "desktop",
+      "tier": "active",
+      "platform": "Windows",
+      "zh": "轻量 Windows 剪辑工具：导入素材、时间轴选段，导出视频 / 音频 / 文字（本地转写与字幕编辑）。",
+      "site": "https://clipscribe-qiuizis-projects.vercel.app"
+    },
+    "ContextSaver": {
+      "category": "skills",
+      "tier": "active",
+      "platform": "DeepSeek Harness 插件 · Node.js",
+      "zh": "给 DeepSeek Harness 的可恢复工具输出预览与本地全文搜索插件（SQLite FTS5）。",
+      "site": "https://qiuizi.github.io/ContextSaver/"
+    },
+    "github-release-skill": {
+      "category": "skills",
+      "tier": "active",
+      "platform": "Agent Skill · Markdown",
+      "languageLabel": "Markdown",
+      "zh": "所有 AI Agent 都能直接调用的通用 GitHub 发布 Skill 与工作流：SKILL.md + 5 份模板。"
+    },
+    "fate": {
+      "category": "desktop",
+      "tier": "active",
+      "platform": "Web + Electron",
+      "zh": "命理 ATELIER：八字 · 紫微 · 易经，一个外壳里的确定性排盘工具（Web + Electron）。",
+      "site": "https://qiuizi.github.io/fate/"
+    },
+    "info-station": {
+      "category": "desktop",
+      "tier": "active",
+      "platform": "Windows · Python",
+      "zh": "本地优先的 Windows 桌面信息监控站。",
+      "site": "https://qiuizi.github.io/info-station/"
+    },
+    "ultimate-tic-tac-toe": {
+      "category": "web",
+      "tier": "active",
+      "platform": "Web · JavaScript",
+      "zh": "原生 JavaScript 写的终极井字棋：九宫嵌套的策略棋类，在线可玩。",
+      "site": "https://qiuizi.github.io/ultimate-tic-tac-toe/"
+    },
+    "Qiuizi": {
+      "displayName": "Qiuizi Registry",
+      "category": "web",
+      "tier": "active",
+      "platform": "Next.js · Vercel",
+      "zh": "你正在看的这个站：Qiuizi Registry 的源码与 GitHub 主页 README。"
+    },
+    "CourseDesk-plug": {
+      "category": "lab",
+      "tier": "archive",
+      "zh": "CourseDesk 浏览器插件版（MV3 扩展，已归档，能力并入 CourseDesk）。"
+    },
+    "cumcm-2026-b": {
+      "category": "lab",
+      "tier": "lab",
+      "zh": "2026 年高教社杯全国大学生数学建模竞赛 B 题：无线电干扰源的快速自动定位与清除——建模求解、覆盖证书、策略引擎与验收证据。"
+    },
+    "first-linux-journal": {
+      "category": "lab",
+      "tier": "lab",
+      "zh": "用 Next.js 记录第一次使用 Linux 经历的小页面。"
+    },
+    "tank-battle-tui": {
+      "category": "lab",
+      "tier": "lab",
+      "zh": "基于 C++17、CMake 和 FTXUI 的智能坦克大战终端游戏。"
+    },
+    "destiny": {
+      "category": "lab",
+      "tier": "lab",
+      "zh": "将八字四柱、紫微斗数与西方占星固化为四步分析流程的 LLM 实验。"
+    },
+    "smart-extractor": {
+      "category": "lab",
+      "tier": "lab",
+      "zh": "递归解压多层嵌套 / 加密 / 分卷压缩包的工具（zip / rar / 7z / tar / gz / bz2 / xz）。"
+    },
+    "fitness-app": {
+      "category": "web",
+      "tier": "lab",
+      "zh": "全栈健身记录应用：React + Express + MongoDB。",
+      "site": "https://fitness-app-eta-three.vercel.app"
+    },
+    "Personal_Work": {
+      "category": "lab",
+      "tier": "lab",
+      "zh": "个人练习仓库（C++）。"
+    }
+  }
+}

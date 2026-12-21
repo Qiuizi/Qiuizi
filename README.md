@@ -1,45 +1,42 @@
 <div align="center">
-
-# Qiuizi
-
-**Building practical desktop & Android tools, AI workspaces, and interactive web apps.**
-
-[qiuizi.vercel.app](https://qiuizi.vercel.app) · [quilian6609@gmail.com](mailto:quilian6609@gmail.com)
-
+  <img src="./assets/terminal.svg" alt="Qiuizi — $ whoami" width="100%" />
 </div>
 
----
+<!-- registry:start -->
+<!-- synced: 2026-12-21T16:05:07.150Z -->
 
-### Featured Projects
+<img alt="repos" src="https://img.shields.io/badge/repos-31-2563eb?style=flat-square" />
+<img alt="stars" src="https://img.shields.io/badge/stars-24-16a34a?style=flat-square" />
+<img alt="followers" src="https://img.shields.io/badge/followers-4-0891b2?style=flat-square" />
+<img alt="flagship" src="https://img.shields.io/badge/flagship-5-ea580c?style=flat-square" />
+<img alt="skills" src="https://img.shields.io/badge/skills-2-7c3aed?style=flat-square" />
 
-| Project | What it does | Stack & Links |
-| :--- | :--- | :--- |
-| **[Qisland](https://github.com/Qiuizi/Qisland)** | Windows 顶部灵动岛：把媒体播放、专注计时、通知与轻提醒收进屏幕边缘一颗胶囊，不抢焦点、不弹窗 | C# · WPF · [Website](https://qiuizi.github.io/Qisland/) |
-| **[DeepUnpack](https://github.com/Qiuizi/DeepUnpack)** | 多层嵌套与加密压缩包一键递归解压、自动展平目录、文件筛选预览与批量整理重命名 | Tauri · Rust · React |
-| **[CourseDesk](https://github.com/Qiuizi/CourseDesk)** | 本地优先的双平台课程工作台，统一查看在课、随堂题、签到与作业，支持普通 / 开发者双界面 | TypeScript · [Website](https://qiuizi.github.io/CourseDesk/) |
-| **[轻跳 · LightSkip](https://github.com/Qiuizi/LightSkip)** | 零 `INTERNET` 权限、无第三方依赖的纯本地 Android 开屏广告自动跳过工具，默认白名单生效 | Pure Java · Android SDK |
-| **[CEL · Chess Engine Lab](https://github.com/Qiuizi/CEL)** | 中国象棋、国际象棋、五子棋、围棋的对弈与分析工作台。桌面可接入 Pikafish、Stockfish、Rapfi、KataGo | Vue · TypeScript · Tauri · [在线试玩](https://qiuizi.github.io/CEL/play/) |
+### `$` ls --shipping
 
----
+| NAME | VERSION | PLATFORM | UPDATED | LINKS |
+| :--- | :--- | :--- | ---: | :--- |
+| **[Qisland](https://github.com/Qiuizi/Qisland)** | `v5.4.0` | Windows · C# WPF | 2026-12-21 | [下载](https://github.com/Qiuizi/Qisland/releases/download/v5.4.0/Qisland-5.4.0-Setup.exe) · [官网](https://qiuizi.github.io/Qisland/) · [源码](https://github.com/Qiuizi/Qisland) |
+| **[CourseDesk](https://github.com/Qiuizi/CourseDesk)** | `v1.2.1` | Windows · Electron | 2026-12-16 | [下载](https://github.com/Qiuizi/CourseDesk/releases/download/v1.2.1/CourseDesk-1.2.1-setup.exe) · [官网](https://qiuizi.github.io/CourseDesk/) · [源码](https://github.com/Qiuizi/CourseDesk) |
+| **[CEL](https://github.com/Qiuizi/CEL)** | `v3.1.0` | Web · Windows · Tauri | 2026-12-12 | [下载](https://github.com/Qiuizi/CEL/releases/download/v3.1.0/CEL-3.1.0-Windows-x64-Setup.exe) · [官网](https://qiuizi.github.io/CEL/) · [源码](https://github.com/Qiuizi/CEL) |
+| **[DeepUnpack](https://github.com/Qiuizi/DeepUnpack)** | `v0.3.1` | Windows · Tauri | 2026-12-05 | [下载](https://github.com/Qiuizi/DeepUnpack/releases/download/v0.3.1/DeepUnpack_0.3.1_x64-setup.exe) · [官网](https://deepunpack.vercel.app/) · [源码](https://github.com/Qiuizi/DeepUnpack) |
+| **[LightSkip](https://github.com/Qiuizi/LightSkip)** | `v1.0.2` | Android · Java | 2026-12-05 | [下载](https://github.com/Qiuizi/LightSkip/releases/download/v1.0.2/LightSkip-v1.0.2.apk) · [官网](https://qiuizi.github.io/LightSkip/) · [源码](https://github.com/Qiuizi/LightSkip) |
 
-### Also Building
+### `$` ls skills/
 
-- **[Qiuizi OS](https://qiuizi.vercel.app)** — 交互式液态玻璃空间桌面个人门户（Next.js · WebGL）
-- **[fate](https://github.com/Qiuizi/fate)** — 八字 · 紫微 · 易经确定性排盘工具（Web + Electron）
-- **[info-station](https://github.com/Qiuizi/info-station)** — 本地优先的 Windows 桌面信息监控站
-- **[ultimate-tic-tac-toe](https://github.com/Qiuizi/ultimate-tic-tac-toe)** — 原生 JavaScript 终极井字棋（[在线试玩](https://qiuizi.github.io/ultimate-tic-tac-toe/)）
-- **[tank-battle-tui](https://github.com/Qiuizi/tank-battle-tui)** — 基于 C++17 / CMake / FTXUI 的终端坦克大战
+- **[ContextSaver](https://github.com/Qiuizi/ContextSaver)** · `v0.2.2` · ★ 1 — 给 DeepSeek Harness 的可恢复工具输出预览与本地全文搜索插件（SQLite FTS5）。
+- **[github-release-skill](https://github.com/Qiuizi/github-release-skill)** · ★ 1 — 所有 AI Agent 都能直接调用的通用 GitHub 发布 Skill 与工作流：SKILL.md + 5 份模板。
 
----
+### `$` also building
 
-### Focus
+[Qiuizi Registry](https://github.com/Qiuizi/Qiuizi) · [fate](https://github.com/Qiuizi/fate) · [CourseManager](https://github.com/Qiuizi/CourseManager) · [ClipScribe](https://github.com/Qiuizi/ClipScribe) · [info-station](https://github.com/Qiuizi/info-station) · [ultimate-tic-tac-toe](https://github.com/Qiuizi/ultimate-tic-tac-toe)
 
-`Desktop & Mobile Apps` · `AI Engineering & Agents` · `TypeScript / Next.js` · `C# / C++ / Rust / Java / Python`
+<sub>数据每天 00:00（UTC+8）由 GitHub API 自动同步 · 全部 31 个仓库见 [qiuizi.vercel.app](https://qiuizi.vercel.app)</sub>
+<!-- registry:end -->
 
----
+### `$` cat contact.txt
 
-<div align="center">
-
-Website: **[qiuizi.vercel.app](https://qiuizi.vercel.app)** &nbsp;·&nbsp; Email: **[quilian6609@gmail.com](mailto:quilian6609@gmail.com)**
-
-</div>
+```text
+website   https://qiuizi.vercel.app
+github    https://github.com/Qiuizi
+email     quilian6609@gmail.com
+```
