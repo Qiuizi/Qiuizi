@@ -268,7 +268,8 @@ function buildTerminalSvg(reg) {
 
 function badge(label, value, color) {
   const safe = (s) => encodeURIComponent(String(s)).replace(/-/g, "--").replace(/%20/g, "%20");
-  return `<img alt="${label}" src="https://img.shields.io/badge/${safe(label)}-${safe(value)}-${color}?style=flat-square" />`;
+  // Markdown image syntax keeps the badges inline on one row (raw <img> tags get split into separate blocks by GitHub).
+  return `![${label}](https://img.shields.io/badge/${safe(label)}-${safe(value)}-${color}?style=flat-square)`;
 }
 
 function updateReadme(reg, flagship, skills, active) {

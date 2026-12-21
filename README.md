@@ -3,9 +3,9 @@
 </div>
 
 <!-- registry:start -->
-<!-- synced: 2026-12-21T16:08:14.211Z -->
+<!-- synced: 2026-12-21T16:09:10.524Z -->
 
-<img alt="repos" src="https://img.shields.io/badge/repos-31-2563eb?style=flat-square" /> <img alt="stars" src="https://img.shields.io/badge/stars-24-16a34a?style=flat-square" /> <img alt="followers" src="https://img.shields.io/badge/followers-4-0891b2?style=flat-square" /> <img alt="flagship" src="https://img.shields.io/badge/flagship-5-ea580c?style=flat-square" /> <img alt="skills" src="https://img.shields.io/badge/skills-2-7c3aed?style=flat-square" />
+![repos](https://img.shields.io/badge/repos-31-2563eb?style=flat-square) ![stars](https://img.shields.io/badge/stars-24-16a34a?style=flat-square) ![followers](https://img.shields.io/badge/followers-4-0891b2?style=flat-square) ![flagship](https://img.shields.io/badge/flagship-5-ea580c?style=flat-square) ![skills](https://img.shields.io/badge/skills-2-7c3aed?style=flat-square)
 
 ### `$` ls --shipping
 
