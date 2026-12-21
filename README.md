@@ -36,3 +36,10 @@ website   https://qiuizi.vercel.app
 github    https://github.com/Qiuizi
 email     quilian6609@gmail.com
 ```
+
+### `$` cat license.txt
+
+```text
+code     MIT © 2026 Qiuizi · 见 LICENSE
+content  README 文案、截图与作品图片版权归 Qiuizi 所有，不在 MIT 授权范围内；未经许可请勿转载、搬运或用于商业用途
+```
