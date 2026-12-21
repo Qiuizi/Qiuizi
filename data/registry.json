@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:10:00.176Z",
+  "generatedAt": "2026-12-21T16:34:58.435Z",
   "user": {
     "login": "Qiuizi",
     "name": "Qiuizi",
@@ -476,20 +476,21 @@
       "displayName": "Qiuizi Registry",
       "url": "https://github.com/Qiuizi/Qiuizi",
       "description": "你正在看的这个站：Qiuizi Registry 的源码与 GitHub 主页 README。",
-      "descriptionOriginal": "Qiuizi OS — Interactive spatial desktop portfolio & GitHub profile",
+      "descriptionOriginal": "Qiuizi Registry — a searchable registry of repos, releases and Agent skills, synced daily from the GitHub API.",
       "language": "TypeScript",
       "stars": 1,
       "forks": 0,
-      "license": null,
+      "license": "MIT",
       "homepage": "https://qiuizi.vercel.app",
       "topics": [
-        "desktop-os",
+        "github-profile",
         "nextjs",
         "portfolio",
-        "webgl"
+        "registry",
+        "typescript"
       ],
       "createdAt": "2026-04-18T17:03:03Z",
-      "pushedAt": "2026-12-21T16:09:43Z",
+      "pushedAt": "2026-12-21T16:34:43Z",
       "archived": false,
       "fork": false,
       "category": "web",
