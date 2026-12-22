@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:34:58.435Z",
+  "generatedAt": "2026-12-22T21:14:17.429Z",
   "user": {
     "login": "Qiuizi",
     "name": "Qiuizi",
@@ -8,7 +8,7 @@
     "createdAt": "2025-08-13T00:29:12Z"
   },
   "totals": {
-    "repos": 31,
+    "repos": 32,
     "stars": 24,
     "followers": 4,
     "flagship": 5,
@@ -490,7 +490,7 @@
         "typescript"
       ],
       "createdAt": "2026-04-18T17:03:03Z",
-      "pushedAt": "2026-12-21T16:34:43Z",
+      "pushedAt": "2026-12-21T16:34:59Z",
       "archived": false,
       "fork": false,
       "category": "web",
@@ -1121,6 +1121,33 @@
       "fork": false,
       "category": "lab",
       "tier": "lab",
+      "order": null,
+      "platform": null,
+      "shots": [],
+      "problem": null,
+      "approach": null,
+      "latestRelease": null,
+      "releases": [],
+      "isNew": false
+    },
+    {
+      "name": "awesome-dsh-plugin",
+      "displayName": "awesome-dsh-plugin",
+      "url": "https://github.com/Qiuizi/awesome-dsh-plugin",
+      "description": "A curated list of plugins for DeepSeek Harness (dsh) · DeepSeek Harness 插件精选列表",
+      "descriptionOriginal": "A curated list of plugins for DeepSeek Harness (dsh) · DeepSeek Harness 插件精选列表",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "license": "CC0-1.0",
+      "homepage": "https://awesome-dsh-plugin.com",
+      "topics": [],
+      "createdAt": "2026-12-22T15:59:24Z",
+      "pushedAt": "2026-12-22T15:59:52Z",
+      "archived": false,
+      "fork": true,
+      "category": "lab",
+      "tier": "archive",
       "order": null,
       "platform": null,
       "shots": [],
