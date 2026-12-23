@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T21:14:17.429Z",
+  "generatedAt": "2026-12-23T21:03:36.388Z",
   "user": {
     "login": "Qiuizi",
     "name": "Qiuizi",
@@ -9,7 +9,7 @@
   },
   "totals": {
     "repos": 32,
-    "stars": 24,
+    "stars": 25,
     "followers": 4,
     "flagship": 5,
     "skills": 2,
@@ -472,6 +472,87 @@
       "isNew": false
     },
     {
+      "name": "ClipScribe",
+      "displayName": "ClipScribe",
+      "url": "https://github.com/Qiuizi/ClipScribe",
+      "description": "轻量 Windows 剪辑工具：导入素材、时间轴选段，导出视频 / 音频 / 文字（本地转写与字幕编辑）。",
+      "descriptionOriginal": "本地优先的 AI 剪辑器：逐句改文稿、高光切片到竖屏成片、多轨精剪，AI 只起草不越权。纯 Rust + Tauri 2，Windows x64。",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "license": "MIT",
+      "homepage": "https://clipscribe-qiuizis-projects.vercel.app",
+      "topics": [],
+      "createdAt": "2026-12-02T05:36:29Z",
+      "pushedAt": "2026-12-23T14:54:30Z",
+      "archived": false,
+      "fork": false,
+      "category": "desktop",
+      "tier": "active",
+      "order": null,
+      "platform": "Windows",
+      "shots": [],
+      "problem": null,
+      "approach": null,
+      "latestRelease": {
+        "tag": "v3.1.0",
+        "name": "ClipScribe 3.1.0",
+        "publishedAt": "2026-12-23T12:54:06Z",
+        "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v3.1.0",
+        "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v3.1.0/ClipScribe-3.1.0-Windows-x64.zip",
+        "downloadName": "ClipScribe-3.1.0-Windows-x64.zip",
+        "downloadSize": 9130436
+      },
+      "releases": [
+        {
+          "tag": "v3.1.0",
+          "name": "ClipScribe 3.1.0",
+          "publishedAt": "2026-12-23T12:54:06Z",
+          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v3.1.0",
+          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v3.1.0/ClipScribe-3.1.0-Windows-x64.zip",
+          "downloadName": "ClipScribe-3.1.0-Windows-x64.zip",
+          "downloadSize": 9130436
+        },
+        {
+          "tag": "v3.0.0",
+          "name": "ClipScribe 3.0.0",
+          "publishedAt": "2026-12-23T06:43:59Z",
+          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v3.0.0",
+          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v3.0.0/ClipScribe-3.0.0-Windows-x64.zip",
+          "downloadName": "ClipScribe-3.0.0-Windows-x64.zip",
+          "downloadSize": 8828168
+        },
+        {
+          "tag": "v2.0.0",
+          "name": "ClipScribe 2.0.0",
+          "publishedAt": "2026-12-11T05:56:34Z",
+          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v2.0.0",
+          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v2.0.0/ClipScribe-2.0.0-Windows-x64.zip",
+          "downloadName": "ClipScribe-2.0.0-Windows-x64.zip",
+          "downloadSize": 6046716
+        },
+        {
+          "tag": "v0.6.0",
+          "name": "ClipScribe 0.6.0",
+          "publishedAt": "2026-12-04T03:33:59Z",
+          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v0.6.0",
+          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v0.6.0/ClipScribe-Setup-0.6.0.exe",
+          "downloadName": "ClipScribe-Setup-0.6.0.exe",
+          "downloadSize": 157915421
+        },
+        {
+          "tag": "v0.5.0",
+          "name": "ClipScribe 0.5.0",
+          "publishedAt": "2026-12-03T15:19:09Z",
+          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v0.5.0",
+          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v0.5.0/ClipScribe-Setup-0.5.0.exe",
+          "downloadName": "ClipScribe-Setup-0.5.0.exe",
+          "downloadSize": 157904580
+        }
+      ],
+      "isNew": false
+    },
+    {
       "name": "Qiuizi",
       "displayName": "Qiuizi Registry",
       "url": "https://github.com/Qiuizi/Qiuizi",
@@ -490,7 +571,7 @@
         "typescript"
       ],
       "createdAt": "2026-04-18T17:03:03Z",
-      "pushedAt": "2026-12-21T16:34:59Z",
+      "pushedAt": "2026-12-22T21:14:18Z",
       "archived": false,
       "fork": false,
       "category": "web",
@@ -595,7 +676,7 @@
       "description": "命理 ATELIER：八字 · 紫微 · 易经，一个外壳里的确定性排盘工具（Web + Electron）。",
       "descriptionOriginal": "命理 ATELIER：八字 · 紫微 · 易经，一个外壳里的确定性排盘工具（Web + Electron）",
       "language": "TypeScript",
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "license": "MIT",
       "homepage": "https://qiuizi.github.io/fate/",
@@ -684,87 +765,6 @@
         }
       ],
       "isNew": true
-    },
-    {
-      "name": "ClipScribe",
-      "displayName": "ClipScribe",
-      "url": "https://github.com/Qiuizi/ClipScribe",
-      "description": "轻量 Windows 剪辑工具：导入素材、时间轴选段，导出视频 / 音频 / 文字（本地转写与字幕编辑）。",
-      "descriptionOriginal": "轻量 Windows 剪辑工具：导入素材、时间轴选段，导出视频/音频/文字（本地转写与字幕编辑）",
-      "language": "TypeScript",
-      "stars": 1,
-      "forks": 0,
-      "license": "MIT",
-      "homepage": "https://clipscribe-qiuizis-projects.vercel.app",
-      "topics": [],
-      "createdAt": "2026-12-02T05:36:29Z",
-      "pushedAt": "2026-12-11T05:56:47Z",
-      "archived": false,
-      "fork": false,
-      "category": "desktop",
-      "tier": "active",
-      "order": null,
-      "platform": "Windows",
-      "shots": [],
-      "problem": null,
-      "approach": null,
-      "latestRelease": {
-        "tag": "v2.0.0",
-        "name": "ClipScribe 2.0.0",
-        "publishedAt": "2026-12-11T05:56:34Z",
-        "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v2.0.0",
-        "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v2.0.0/ClipScribe-2.0.0-Windows-x64.zip",
-        "downloadName": "ClipScribe-2.0.0-Windows-x64.zip",
-        "downloadSize": 6046716
-      },
-      "releases": [
-        {
-          "tag": "v2.0.0",
-          "name": "ClipScribe 2.0.0",
-          "publishedAt": "2026-12-11T05:56:34Z",
-          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v2.0.0",
-          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v2.0.0/ClipScribe-2.0.0-Windows-x64.zip",
-          "downloadName": "ClipScribe-2.0.0-Windows-x64.zip",
-          "downloadSize": 6046716
-        },
-        {
-          "tag": "v0.6.0",
-          "name": "ClipScribe 0.6.0",
-          "publishedAt": "2026-12-04T03:33:59Z",
-          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v0.6.0",
-          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v0.6.0/ClipScribe-Setup-0.6.0.exe",
-          "downloadName": "ClipScribe-Setup-0.6.0.exe",
-          "downloadSize": 157915421
-        },
-        {
-          "tag": "v0.5.0",
-          "name": "ClipScribe 0.5.0",
-          "publishedAt": "2026-12-03T15:19:09Z",
-          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v0.5.0",
-          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v0.5.0/ClipScribe-Setup-0.5.0.exe",
-          "downloadName": "ClipScribe-Setup-0.5.0.exe",
-          "downloadSize": 157904580
-        },
-        {
-          "tag": "v0.4.0",
-          "name": "ClipScribe 0.4.0",
-          "publishedAt": "2026-12-03T05:55:44Z",
-          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v0.4.0",
-          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v0.4.0/ClipScribe-Setup-0.4.0.exe",
-          "downloadName": "ClipScribe-Setup-0.4.0.exe",
-          "downloadSize": 157888751
-        },
-        {
-          "tag": "v0.3.0",
-          "name": "ClipScribe 0.3.0",
-          "publishedAt": "2026-12-02T14:36:08Z",
-          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v0.3.0",
-          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v0.3.0/ClipScribe-Setup-0.3.0.exe",
-          "downloadName": "ClipScribe-Setup-0.3.0.exe",
-          "downloadSize": 157863411
-        }
-      ],
-      "isNew": false
     },
     {
       "name": "info-station",
