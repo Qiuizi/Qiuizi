@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T21:03:36.388Z",
+  "generatedAt": "2026-12-24T21:00:17.166Z",
   "user": {
     "login": "Qiuizi",
     "name": "Qiuizi",
@@ -43,7 +43,7 @@
         "wpf"
       ],
       "createdAt": "2026-11-15T11:31:14Z",
-      "pushedAt": "2026-12-21T15:52:02Z",
+      "pushedAt": "2026-12-24T07:27:10Z",
       "archived": false,
       "fork": false,
       "category": "desktop",
@@ -65,15 +65,24 @@
       "problem": "媒体、专注计时和轻提醒在 Windows 上各自弹窗，容易把正在使用的窗口抢到后面。",
       "approach": "在屏幕顶部放一颗不抢焦点的胶囊，把播放、计时、AI 审批和轻提醒收进同一处。",
       "latestRelease": {
-        "tag": "v5.4.0",
-        "name": "Qisland 5.4.0",
-        "publishedAt": "2026-12-21T15:55:43Z",
-        "url": "https://github.com/Qiuizi/Qisland/releases/tag/v5.4.0",
-        "downloadUrl": "https://github.com/Qiuizi/Qisland/releases/download/v5.4.0/Qisland-5.4.0-Setup.exe",
-        "downloadName": "Qisland-5.4.0-Setup.exe",
-        "downloadSize": 60944909
+        "tag": "v5.5.0",
+        "name": "Qisland 5.5.0",
+        "publishedAt": "2026-12-24T07:43:09Z",
+        "url": "https://github.com/Qiuizi/Qisland/releases/tag/v5.5.0",
+        "downloadUrl": "https://github.com/Qiuizi/Qisland/releases/download/v5.5.0/Qisland-5.5.0-Setup.exe",
+        "downloadName": "Qisland-5.5.0-Setup.exe",
+        "downloadSize": 61031336
       },
       "releases": [
+        {
+          "tag": "v5.5.0",
+          "name": "Qisland 5.5.0",
+          "publishedAt": "2026-12-24T07:43:09Z",
+          "url": "https://github.com/Qiuizi/Qisland/releases/tag/v5.5.0",
+          "downloadUrl": "https://github.com/Qiuizi/Qisland/releases/download/v5.5.0/Qisland-5.5.0-Setup.exe",
+          "downloadName": "Qisland-5.5.0-Setup.exe",
+          "downloadSize": 61031336
+        },
         {
           "tag": "v5.4.0",
           "name": "Qisland 5.4.0",
@@ -109,15 +118,6 @@
           "downloadUrl": "https://github.com/Qiuizi/Qisland/releases/download/v5.2.3/Qisland-5.2.3-Setup.exe",
           "downloadName": "Qisland-5.2.3-Setup.exe",
           "downloadSize": 60440690
-        },
-        {
-          "tag": "v5.2.2",
-          "name": "Qisland v5.2.2",
-          "publishedAt": "2026-12-10T15:15:02Z",
-          "url": "https://github.com/Qiuizi/Qisland/releases/tag/v5.2.2",
-          "downloadUrl": "https://github.com/Qiuizi/Qisland/releases/download/v5.2.2/Qisland-5.2.2-Setup.exe",
-          "downloadName": "Qisland-5.2.2-Setup.exe",
-          "downloadSize": 60660346
         }
       ],
       "isNew": false
@@ -472,6 +472,66 @@
       "isNew": false
     },
     {
+      "name": "ContextSaver",
+      "displayName": "ContextSaver",
+      "url": "https://github.com/Qiuizi/ContextSaver",
+      "description": "给 DeepSeek Harness 的可恢复工具输出预览与本地全文搜索插件（SQLite FTS5）。",
+      "descriptionOriginal": "Recoverable tool-output previews and local search for DeepSeek Harness (DSH).",
+      "language": "JavaScript",
+      "stars": 1,
+      "forks": 0,
+      "license": "MIT",
+      "homepage": "https://qiuizi.github.io/ContextSaver/",
+      "topics": [
+        "context-management",
+        "deepseek-harness",
+        "dsh",
+        "nodejs",
+        "sqlite-fts5"
+      ],
+      "createdAt": "2026-12-21T06:42:26Z",
+      "pushedAt": "2026-12-24T12:44:29Z",
+      "archived": false,
+      "fork": false,
+      "category": "skills",
+      "tier": "active",
+      "order": null,
+      "platform": "DeepSeek Harness 插件 · Node.js",
+      "shots": [],
+      "problem": null,
+      "approach": null,
+      "latestRelease": {
+        "tag": "v0.4.0",
+        "name": "ContextSaver v0.4.0",
+        "publishedAt": "2026-12-24T12:43:27Z",
+        "url": "https://github.com/Qiuizi/ContextSaver/releases/tag/v0.4.0",
+        "downloadUrl": "https://github.com/Qiuizi/ContextSaver/releases/download/v0.4.0/dsh-context-saver-0.4.0.tgz",
+        "downloadName": "dsh-context-saver-0.4.0.tgz",
+        "downloadSize": 407753
+      },
+      "releases": [
+        {
+          "tag": "v0.4.0",
+          "name": "ContextSaver v0.4.0",
+          "publishedAt": "2026-12-24T12:43:27Z",
+          "url": "https://github.com/Qiuizi/ContextSaver/releases/tag/v0.4.0",
+          "downloadUrl": "https://github.com/Qiuizi/ContextSaver/releases/download/v0.4.0/dsh-context-saver-0.4.0.tgz",
+          "downloadName": "dsh-context-saver-0.4.0.tgz",
+          "downloadSize": 407753
+        },
+        {
+          "tag": "v0.2.2",
+          "name": "ContextSaver v0.2.2",
+          "publishedAt": "2026-12-21T06:45:53Z",
+          "url": "https://github.com/Qiuizi/ContextSaver/releases/tag/v0.2.2",
+          "downloadUrl": "https://github.com/Qiuizi/ContextSaver/releases/download/v0.2.2/dsh-context-saver-0.2.2.tgz",
+          "downloadName": "dsh-context-saver-0.2.2.tgz",
+          "downloadSize": 62788
+        }
+      ],
+      "isNew": true
+    },
+    {
       "name": "ClipScribe",
       "displayName": "ClipScribe",
       "url": "https://github.com/Qiuizi/ClipScribe",
@@ -484,7 +544,7 @@
       "homepage": "https://clipscribe-qiuizis-projects.vercel.app",
       "topics": [],
       "createdAt": "2026-12-02T05:36:29Z",
-      "pushedAt": "2026-12-23T14:54:30Z",
+      "pushedAt": "2026-12-24T03:42:36Z",
       "archived": false,
       "fork": false,
       "category": "desktop",
@@ -495,15 +555,24 @@
       "problem": null,
       "approach": null,
       "latestRelease": {
-        "tag": "v3.1.0",
-        "name": "ClipScribe 3.1.0",
-        "publishedAt": "2026-12-23T12:54:06Z",
-        "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v3.1.0",
-        "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v3.1.0/ClipScribe-3.1.0-Windows-x64.zip",
-        "downloadName": "ClipScribe-3.1.0-Windows-x64.zip",
-        "downloadSize": 9130436
+        "tag": "v4.0.0",
+        "name": "ClipScribe 4.0.0",
+        "publishedAt": "2026-12-24T03:48:02Z",
+        "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v4.0.0",
+        "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v4.0.0/ClipScribe-4.0.0-Windows-x64.zip",
+        "downloadName": "ClipScribe-4.0.0-Windows-x64.zip",
+        "downloadSize": 11398809
       },
       "releases": [
+        {
+          "tag": "v4.0.0",
+          "name": "ClipScribe 4.0.0",
+          "publishedAt": "2026-12-24T03:48:02Z",
+          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v4.0.0",
+          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v4.0.0/ClipScribe-4.0.0-Windows-x64.zip",
+          "downloadName": "ClipScribe-4.0.0-Windows-x64.zip",
+          "downloadSize": 11398809
+        },
         {
           "tag": "v3.1.0",
           "name": "ClipScribe 3.1.0",
@@ -539,15 +608,6 @@
           "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v0.6.0/ClipScribe-Setup-0.6.0.exe",
           "downloadName": "ClipScribe-Setup-0.6.0.exe",
           "downloadSize": 157915421
-        },
-        {
-          "tag": "v0.5.0",
-          "name": "ClipScribe 0.5.0",
-          "publishedAt": "2026-12-03T15:19:09Z",
-          "url": "https://github.com/Qiuizi/ClipScribe/releases/tag/v0.5.0",
-          "downloadUrl": "https://github.com/Qiuizi/ClipScribe/releases/download/v0.5.0/ClipScribe-Setup-0.5.0.exe",
-          "downloadName": "ClipScribe-Setup-0.5.0.exe",
-          "downloadSize": 157904580
         }
       ],
       "isNew": false
@@ -571,7 +631,7 @@
         "typescript"
       ],
       "createdAt": "2026-04-18T17:03:03Z",
-      "pushedAt": "2026-12-22T21:14:18Z",
+      "pushedAt": "2026-12-23T21:03:38Z",
       "archived": false,
       "fork": false,
       "category": "web",
@@ -584,57 +644,6 @@
       "latestRelease": null,
       "releases": [],
       "isNew": false
-    },
-    {
-      "name": "ContextSaver",
-      "displayName": "ContextSaver",
-      "url": "https://github.com/Qiuizi/ContextSaver",
-      "description": "给 DeepSeek Harness 的可恢复工具输出预览与本地全文搜索插件（SQLite FTS5）。",
-      "descriptionOriginal": "Recoverable tool-output previews and local search for DeepSeek Harness (DSH).",
-      "language": "JavaScript",
-      "stars": 1,
-      "forks": 0,
-      "license": "MIT",
-      "homepage": "https://qiuizi.github.io/ContextSaver/",
-      "topics": [
-        "context-management",
-        "deepseek-harness",
-        "dsh",
-        "nodejs",
-        "sqlite-fts5"
-      ],
-      "createdAt": "2026-12-21T06:42:26Z",
-      "pushedAt": "2026-12-21T13:32:33Z",
-      "archived": false,
-      "fork": false,
-      "category": "skills",
-      "tier": "active",
-      "order": null,
-      "platform": "DeepSeek Harness 插件 · Node.js",
-      "shots": [],
-      "problem": null,
-      "approach": null,
-      "latestRelease": {
-        "tag": "v0.2.2",
-        "name": "ContextSaver v0.2.2",
-        "publishedAt": "2026-12-21T06:45:53Z",
-        "url": "https://github.com/Qiuizi/ContextSaver/releases/tag/v0.2.2",
-        "downloadUrl": "https://github.com/Qiuizi/ContextSaver/releases/download/v0.2.2/dsh-context-saver-0.2.2.tgz",
-        "downloadName": "dsh-context-saver-0.2.2.tgz",
-        "downloadSize": 62788
-      },
-      "releases": [
-        {
-          "tag": "v0.2.2",
-          "name": "ContextSaver v0.2.2",
-          "publishedAt": "2026-12-21T06:45:53Z",
-          "url": "https://github.com/Qiuizi/ContextSaver/releases/tag/v0.2.2",
-          "downloadUrl": "https://github.com/Qiuizi/ContextSaver/releases/download/v0.2.2/dsh-context-saver-0.2.2.tgz",
-          "downloadName": "dsh-context-saver-0.2.2.tgz",
-          "downloadSize": 62788
-        }
-      ],
-      "isNew": true
     },
     {
       "name": "github-release-skill",
@@ -1143,7 +1152,7 @@
       "homepage": "https://awesome-dsh-plugin.com",
       "topics": [],
       "createdAt": "2026-12-22T15:59:24Z",
-      "pushedAt": "2026-12-22T15:59:52Z",
+      "pushedAt": "2026-12-24T12:45:58Z",
       "archived": false,
       "fork": true,
       "category": "lab",

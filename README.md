@@ -3,7 +3,7 @@
 </div>
 
 <!-- registry:start -->
-<!-- synced: 2026-12-23T21:03:36.388Z -->
+<!-- synced: 2026-12-24T21:00:17.166Z -->
 
 ![repos](https://img.shields.io/badge/repos-32-2563eb?style=flat-square) ![stars](https://img.shields.io/badge/stars-25-16a34a?style=flat-square) ![followers](https://img.shields.io/badge/followers-4-0891b2?style=flat-square) ![flagship](https://img.shields.io/badge/flagship-5-ea580c?style=flat-square) ![skills](https://img.shields.io/badge/skills-2-7c3aed?style=flat-square)
 
@@ -11,7 +11,7 @@
 
 | NAME | VERSION | PLATFORM | UPDATED | LINKS |
 | :--- | :--- | :--- | ---: | :--- |
-| **[Qisland](https://github.com/Qiuizi/Qisland)** | `v5.4.0` | Windows · C# WPF | 2026-12-21 | [下载](https://github.com/Qiuizi/Qisland/releases/download/v5.4.0/Qisland-5.4.0-Setup.exe) · [官网](https://qiuizi.github.io/Qisland/) · [源码](https://github.com/Qiuizi/Qisland) |
+| **[Qisland](https://github.com/Qiuizi/Qisland)** | `v5.5.0` | Windows · C# WPF | 2026-12-24 | [下载](https://github.com/Qiuizi/Qisland/releases/download/v5.5.0/Qisland-5.5.0-Setup.exe) · [官网](https://qiuizi.github.io/Qisland/) · [源码](https://github.com/Qiuizi/Qisland) |
 | **[CourseDesk](https://github.com/Qiuizi/CourseDesk)** | `v1.2.1` | Windows · Electron | 2026-12-16 | [下载](https://github.com/Qiuizi/CourseDesk/releases/download/v1.2.1/CourseDesk-1.2.1-setup.exe) · [官网](https://qiuizi.github.io/CourseDesk/) · [源码](https://github.com/Qiuizi/CourseDesk) |
 | **[CEL](https://github.com/Qiuizi/CEL)** | `v3.1.0` | Web · Windows · Tauri | 2026-12-12 | [下载](https://github.com/Qiuizi/CEL/releases/download/v3.1.0/CEL-3.1.0-Windows-x64-Setup.exe) · [官网](https://qiuizi.github.io/CEL/) · [源码](https://github.com/Qiuizi/CEL) |
 | **[DeepUnpack](https://github.com/Qiuizi/DeepUnpack)** | `v0.3.1` | Windows · Tauri | 2026-12-05 | [下载](https://github.com/Qiuizi/DeepUnpack/releases/download/v0.3.1/DeepUnpack_0.3.1_x64-setup.exe) · [官网](https://deepunpack.vercel.app/) · [源码](https://github.com/Qiuizi/DeepUnpack) |
@@ -19,7 +19,7 @@
 
 ### `$` ls skills/
 
-- **[ContextSaver](https://github.com/Qiuizi/ContextSaver)** · `v0.2.2` · ★ 1 — 给 DeepSeek Harness 的可恢复工具输出预览与本地全文搜索插件（SQLite FTS5）。
+- **[ContextSaver](https://github.com/Qiuizi/ContextSaver)** · `v0.4.0` · ★ 1 — 给 DeepSeek Harness 的可恢复工具输出预览与本地全文搜索插件（SQLite FTS5）。
 - **[github-release-skill](https://github.com/Qiuizi/github-release-skill)** · ★ 1 — 所有 AI Agent 都能直接调用的通用 GitHub 发布 Skill 与工作流：SKILL.md + 5 份模板。
 
 ### `$` also building
