@@ -9,7 +9,8 @@
     "ClipScribe",
     "fate",
     "info-station",
-    "ContextSaver"
+    "ContextSaver",
+    "course-helper-ext"
   ],
   "repos": {
     "-": {
@@ -161,6 +162,12 @@
       "platform": "Web · JavaScript",
       "zh": "原生 JavaScript 写的终极井字棋：九宫嵌套的策略棋类，在线可玩。",
       "site": "https://qiuizi.github.io/ultimate-tic-tac-toe/"
+    },
+    "course-helper-ext": {
+      "category": "web",
+      "tier": "active",
+      "platform": "Chrome · Edge · MV3",
+      "zh": "四川大学综合教务系统可视化后台余量监控与选课助手扩展：双模式队列（只盯不选换课提醒 / 抢课）、点击通知直达与持久化日志。"
     },
     "Qiuizi": {
       "displayName": "Qiuizi Registry",

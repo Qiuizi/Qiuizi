@@ -3,9 +3,9 @@
 </div>
 
 <!-- registry:start -->
-<!-- synced: 2026-12-29T00:26:21.416Z -->
+<!-- synced: 2026-12-29T08:16:20.446Z -->
 
-![repos](https://img.shields.io/badge/repos-33-2563eb?style=flat-square) ![stars](https://img.shields.io/badge/stars-24-16a34a?style=flat-square) ![followers](https://img.shields.io/badge/followers-5-0891b2?style=flat-square) ![flagship](https://img.shields.io/badge/flagship-5-ea580c?style=flat-square) ![skills](https://img.shields.io/badge/skills-2-7c3aed?style=flat-square)
+![repos](https://img.shields.io/badge/repos-35-2563eb?style=flat-square) ![stars](https://img.shields.io/badge/stars-24-16a34a?style=flat-square) ![followers](https://img.shields.io/badge/followers-5-0891b2?style=flat-square) ![flagship](https://img.shields.io/badge/flagship-5-ea580c?style=flat-square) ![skills](https://img.shields.io/badge/skills-2-7c3aed?style=flat-square)
 
 ### `$` ls --shipping
 
@@ -24,9 +24,9 @@
 
 ### `$` also building
 
-[Qiuizi Registry](https://github.com/Qiuizi/Qiuizi) · [ClipScribe](https://github.com/Qiuizi/ClipScribe) · [fate](https://github.com/Qiuizi/fate) · [CourseManager](https://github.com/Qiuizi/CourseManager) · [info-station](https://github.com/Qiuizi/info-station) · [ultimate-tic-tac-toe](https://github.com/Qiuizi/ultimate-tic-tac-toe)
+[course-helper-ext](https://github.com/Qiuizi/course-helper-ext) · [Qiuizi Registry](https://github.com/Qiuizi/Qiuizi) · [ClipScribe](https://github.com/Qiuizi/ClipScribe) · [fate](https://github.com/Qiuizi/fate) · [CourseManager](https://github.com/Qiuizi/CourseManager) · [info-station](https://github.com/Qiuizi/info-station) · [ultimate-tic-tac-toe](https://github.com/Qiuizi/ultimate-tic-tac-toe)
 
-<sub>数据每天 00:00（UTC+8）由 GitHub API 自动同步 · 全部 33 个仓库见 [qiuizi.vercel.app](https://qiuizi.vercel.app)</sub>
+<sub>数据每天 00:00（UTC+8）由 GitHub API 自动同步 · 全部 35 个仓库见 [qiuizi.vercel.app](https://qiuizi.vercel.app)</sub>
 <!-- registry:end -->
 
 ### `$` cat contact.txt
