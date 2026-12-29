@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:16:20.446Z",
+  "generatedAt": "2026-12-29T08:16:37.734Z",
   "user": {
     "login": "Qiuizi",
     "name": "Qiuizi",
@@ -472,6 +472,39 @@
       "isNew": false
     },
     {
+      "name": "Qiuizi",
+      "displayName": "Qiuizi Registry",
+      "url": "https://github.com/Qiuizi/Qiuizi",
+      "description": "你正在看的这个站：Qiuizi Registry 的源码与 GitHub 主页 README。",
+      "descriptionOriginal": "Qiuizi Registry — a searchable registry of repos, releases and Agent skills, synced daily from the GitHub API.",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "license": "MIT",
+      "homepage": "https://qiuizi.vercel.app",
+      "topics": [
+        "github-profile",
+        "nextjs",
+        "portfolio",
+        "registry",
+        "typescript"
+      ],
+      "createdAt": "2026-04-18T17:03:03Z",
+      "pushedAt": "2026-12-29T08:16:25Z",
+      "archived": false,
+      "fork": false,
+      "category": "web",
+      "tier": "active",
+      "order": null,
+      "platform": "Next.js · Vercel",
+      "shots": [],
+      "problem": null,
+      "approach": null,
+      "latestRelease": null,
+      "releases": [],
+      "isNew": false
+    },
+    {
       "name": "course-helper-ext",
       "displayName": "course-helper-ext",
       "url": "https://github.com/Qiuizi/course-helper-ext",
@@ -521,39 +554,6 @@
         }
       ],
       "isNew": true
-    },
-    {
-      "name": "Qiuizi",
-      "displayName": "Qiuizi Registry",
-      "url": "https://github.com/Qiuizi/Qiuizi",
-      "description": "你正在看的这个站：Qiuizi Registry 的源码与 GitHub 主页 README。",
-      "descriptionOriginal": "Qiuizi Registry — a searchable registry of repos, releases and Agent skills, synced daily from the GitHub API.",
-      "language": "TypeScript",
-      "stars": 1,
-      "forks": 0,
-      "license": "MIT",
-      "homepage": "https://qiuizi.vercel.app",
-      "topics": [
-        "github-profile",
-        "nextjs",
-        "portfolio",
-        "registry",
-        "typescript"
-      ],
-      "createdAt": "2026-04-18T17:03:03Z",
-      "pushedAt": "2026-12-29T00:26:22Z",
-      "archived": false,
-      "fork": false,
-      "category": "web",
-      "tier": "active",
-      "order": null,
-      "platform": "Next.js · Vercel",
-      "shots": [],
-      "problem": null,
-      "approach": null,
-      "latestRelease": null,
-      "releases": [],
-      "isNew": false
     },
     {
       "name": "ContextSaver",
